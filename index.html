@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics & Marketing Sandbox</title>
+  <!-- PASTE GOOGLE TAG MANAGER <head> SNIPPET HERE -->
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 650px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    button, .btn { background: #1a73e8; color: #fff; border: none; padding: 10px 18px; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+    input { padding: 8px; width: 100%; max-width: 300px; margin-bottom: 10px; display: block; }
+  </style>
+</head>
+<body>
+  <!-- PASTE GOOGLE TAG MANAGER <noscript> SNIPPET HERE -->
+
+  <h1>Marketing & Analytics Sandbox</h1>
+  <p>Use this page to test GTM triggers, GA4 events, and Data Layer pushes.</p>
+
+  <!-- Test 1: Button Click & Data Layer Push -->
+  <div class="card">
+    <h2>1. Button & Data Layer Test</h2>
+    <button id="cta-download-btn" onclick="pushDemoEvent()">Download Sample Guide (PDF)</button>
+  </div>
+
+  <!-- Test 2: Form Submission to Thank-You Page -->
+  <div class="card">
+    <h2>2. Lead Form Conversion Test</h2>
+    <form id="sandbox-lead-form" action="thank-you.html" method="get">
+      <label for="email">Work Email:</label>
+      <input type="email" id="email" name="email" placeholder="name@example.com" required>
+      <button type="submit">Request Demo</button>
+    </form>
+  </div>
+
+  <!-- Test 3: Outbound Link Click -->
+  <div class="card">
+    <h2>3. Outbound Link Test</h2>
+    <a href="https://analytics.google.com" target="_blank" rel="noopener">Visit Google Analytics</a>
+  </div>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function pushDemoEvent() {
+      window.dataLayer.push({
+        'event': 'guide_download',
+        'guide_name': '2026_Marketing_Playbook',
+        'lead_value': 25
+      });
+      alert('Data Layer event "guide_download" pushed!');
+    }
+  </script>
+</body>
+</html>
